@@ -183,8 +183,8 @@ section{padding:12vh 5vw;position:relative;border-bottom:1px solid var(--line)}
 .dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:4;border-radius:50%;background:var(--y);color:#000;font-family:var(--disp);font-size:14px;display:grid;place-items:center;transform:scale(.55);opacity:.85;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s,background .3s;cursor:pointer}
 .dot::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--y);opacity:0;animation:ring 2s infinite}
 .dot b{opacity:0;transition:opacity .3s;font-weight:400}
-.hs:hover .dot,.hs.touch .dot,.is-touch .hs .dot{transform:scale(1);opacity:1}
-.hs:hover .dot b,.hs.touch .dot b,.is-touch .hs .dot b{opacity:1}
+.hs:hover .dot,.hs.touch .dot{transform:scale(1);opacity:1}
+.hs:hover .dot b,.hs.touch .dot b{opacity:1}
 .dot.on,.dot:hover{background:var(--red);color:#fff;transform:scale(1.25)!important;z-index:6}
 .dot.on::after,.dot:hover::after{border-color:var(--red)}
 @keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.7);opacity:0}}
@@ -207,7 +207,7 @@ section{padding:12vh 5vw;position:relative;border-bottom:1px solid var(--line)}
 .pts li:hover .n,.pts li.on .n{background:var(--red);border-color:var(--red);color:#fff}
 .pts li:hover div>span,.pts li.on div>span{max-height:120px}
 @media(max-width:900px){.space,.space.rev{grid-template-columns:1fr}.space.rev .hs{order:0}.pts li div>span{max-height:120px;opacity:.75}}
-@media(hover:none){.hs:hover img{transform:none;filter:none}.hs:hover .tag{opacity:1;transform:none}.dot{width:34px;height:34px;margin:-17px 0 0 -17px}}
+@media(hover:none){.hs:not(.touch) .dot{opacity:0!important;pointer-events:none;transform:scale(.3)!important}.hs:hover img{transform:none;filter:none}.hs:hover .tag{opacity:1;transform:none}.dot{width:34px;height:34px;margin:-17px 0 0 -17px}}
 @media(max-width:600px){.tip{width:min(240px,78%)}.sec-head{gap:18px;margin-bottom:4vh}.sec-head .star{display:none}section{padding:9vh 5vw}}
 
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
@@ -566,7 +566,7 @@ function dotsHTML(pts){return pts.map((p,i)=>`<button class="dot" style="left:${
 $$("[data-space]").forEach(el=>{
   const k=el.dataset.space,S=SPACES[k];
   el.className="space"+(el.hasAttribute("data-rev")?" rev":"");
-  el.innerHTML=`<div class="hs rv" data-open="${k}"><span class="tag"><i></i>${TOUCH?"TAP A PIN · TAP PHOTO TO EXPAND":"HOVER TO REVEAL "+S.pts.length+" DÉCOR POINTS"}</span><img src="assets/${k}.jpg" alt="${S.title}" loading="lazy">${dotsHTML(S.pts)}<div class="tip"></div></div>
+  el.innerHTML=`<div class="hs rv" data-open="${k}"><span class="tag"><i></i><em style="font-style:normal">${TOUCH?"TAP PHOTO TO SEE "+S.pts.length+" DÉCOR POINTS":"HOVER TO REVEAL "+S.pts.length+" DÉCOR POINTS"}</em></span><img src="assets/${k}.jpg" alt="${S.title}" loading="lazy">${dotsHTML(S.pts)}<div class="tip"></div></div>
   <div class="pts rv d1"><div class="ph"><span>${S.zone.toUpperCase()}</span><span>${String(S.pts.length).padStart(2,"0")} POINTS</span></div><h3>${S.title}</h3><p class="desc">${S.desc}</p><ol>${S.pts.map((p,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><div><strong>${p[2]}</strong><span>${p[3]}</span></div></li>`).join("")}</ol></div>`;
   const hs=$(".hs",el),tip=$(".tip",hs),dots=$$(".dot",hs),lis=$$("li",el);
   const show=i=>{
@@ -578,7 +578,7 @@ $$("[data-space]").forEach(el=>{
     tip.style.left=x+"px";tip.style.top=y+"px";tip.classList.add("show");
   };
   dots.forEach(d=>{d.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")show(+d.dataset.i)});d.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")show(-1)});d.addEventListener("click",e=>{e.stopPropagation();hs.classList.add("touch");show(+d.dataset.i)})});
-  lis.forEach(l=>{l.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;hs.classList.add("touch");show(+l.dataset.i)});l.addEventListener("pointerleave",e=>{if(e.pointerType!=="mouse")return;hs.classList.remove("touch");show(-1)});l.addEventListener("click",()=>{hs.scrollIntoView({behavior:"smooth",block:"center"});hs.classList.add("touch");show(+l.dataset.i)})});
+  lis.forEach(l=>{l.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;hs.classList.add("touch");show(+l.dataset.i)});l.addEventListener("pointerleave",e=>{if(e.pointerType!=="mouse")return;hs.classList.remove("touch");show(-1)});l.addEventListener("click",()=>{hs.scrollIntoView({behavior:"smooth",block:"center"});hs.classList.add("touch");if(TOUCH)$(".tag em",hs).textContent="TAP A PIN · TAP PHOTO AGAIN TO EXPAND";show(+l.dataset.i)})});
 });
 
 /* split text */
@@ -620,7 +620,7 @@ function dragScroll(el){let down=false,sx=0,sl=0,moved=0;
 dragScroll($("#run-track"));
 
 /* ---------------- LIGHTBOX ---------------- */
-const lb=$("#lb"),wrap=$("#lbWrap"),lbImg=$("#lbImg"),lbTip=$("#lbTip");let cur=0,list=ORDER.map(k=>({src:`assets/${k}.jpg`,key:k,title:SPACES[k].title})),zoom=1,tx=0,ty=0,pins=true;
+const lb=$("#lb"),wrap=$("#lbWrap"),lbImg=$("#lbImg"),lbTip=$("#lbTip");let cur=0,list=ORDER.map(k=>({src:`assets/${k}.jpg`,key:k,title:SPACES[k].title})),zoom=1,tx=0,ty=0,pins=!TOUCH;
 $("#lbThumbs").innerHTML=list.map((l,i)=>`<img src="${l.src}" data-i="${i}" alt="">`).join("");
 function applyT(){wrap.style.transform=`translate(${tx}px,${ty}px) scale(${zoom})`}
 function openLB(i){cur=(i+list.length)%list.length;const L=list[cur];zoom=1;tx=ty=0;applyT();
@@ -637,6 +637,8 @@ function openLB(i){cur=(i+list.length)%list.length;const L=list[cur];zoom=1;tx=t
   lb.classList.add("open");lb.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";if(!lb._f){lb._f=1;$("#lbClose").focus({preventScroll:true})}}
 function closeLB(){lb._f=0;lbTip.classList.remove("show");lb.classList.remove("open");lb.setAttribute("aria-hidden","true");document.body.style.overflow=""}
 document.addEventListener("click",e=>{const o=e.target.closest("[data-open],[data-open-src]");if(!o||e.target.closest(".dot")||lb.contains(o))return;
+  if(TOUCH&&o.classList.contains("hs")&&!o.classList.contains("touch")){$$(".hs.touch").forEach(h=>{if(h!==o){h.classList.remove("touch");const t=$(".tip",h);t&&t.classList.remove("show");$$(".dot",h).forEach(d=>d.classList.remove("on"));$(".tag em",h).textContent="TAP PHOTO TO SEE "+$$(".dot",h).length+" DÉCOR POINTS"}});
+    o.classList.add("touch");$(".tag em",o).textContent="TAP A PIN · TAP PHOTO AGAIN TO EXPAND";return}
   if(o.dataset.openSrc){let i=list.findIndex(l=>l.src===o.dataset.openSrc);if(i<0){list.push({src:o.dataset.openSrc,title:o.dataset.cap});$("#lbThumbs").insertAdjacentHTML("beforeend",`<img src="${o.dataset.openSrc}" data-i="${list.length-1}" alt="">`);i=list.length-1}openLB(i)}
   else openLB(ORDER.indexOf(o.dataset.open))});
 $("#lbThumbs").addEventListener("click",e=>{if(e.target.dataset.i)openLB(+e.target.dataset.i)});
