@@ -54,7 +54,7 @@ header.bar .cta svg{transition:transform .3s}header.bar .cta:hover svg{transform
 #menu{position:fixed;inset:0;z-index:80;background:rgba(11,10,9,.96);display:grid;grid-template-columns:1fr 1.4fr;transform:translateY(-100%);transition:transform .7s cubic-bezier(.7,0,.2,1)}
 #menu.open{transform:none}
 #menu .m-l{padding:8vh 5vw;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line)}
-#menu .m-l h2{font-family:var(--disp);font-size:clamp(60px,9vw,130px);color:var(--y);line-height:.9}
+#menu .m-l h2{font-family:var(--disp);font-size:clamp(60px,9vw,130px);color:var(--y);line-height:1.04}
 #menu .m-r{padding:8vh 4vw;overflow:auto}
 #menu .close{position:absolute;top:18px;right:22px;width:48px;height:48px;background:var(--red);display:grid;place-items:center;font-size:22px;color:#fff;transition:transform .3s}
 #menu .close:hover{transform:rotate(90deg)}
@@ -71,7 +71,7 @@ header.bar .cta svg{transition:transform .3s}header.bar .cta:hover svg{transform
 /* shared */
 section{padding:12vh 5vw;position:relative;border-bottom:1px solid var(--line)}
 .sec-head{display:flex;gap:40px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:6vh;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.sec-head h2{font-family:var(--disp);font-size:clamp(44px,7vw,108px);color:var(--y);line-height:.92;letter-spacing:.005em;text-transform:uppercase}
+.sec-head h2{font-family:var(--disp);font-size:clamp(44px,7vw,108px);color:var(--y);line-height:1.06;letter-spacing:.005em;text-transform:uppercase}
 .sec-head .kick{display:flex;gap:10px;max-width:330px;font-size:12px;letter-spacing:.12em;color:var(--y);text-transform:uppercase;line-height:1.6}
 .sec-head .kick::before{content:"";flex:0 0 10px;height:10px;background:var(--y);margin-top:4px}
 .idx{font-family:var(--disp);font-size:16px;color:var(--red);background:var(--y);padding:4px 10px;display:inline-block;margin-bottom:14px;letter-spacing:.08em}
@@ -86,13 +86,13 @@ section{padding:12vh 5vw;position:relative;border-bottom:1px solid var(--line)}
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
-.split .w{display:inline-block;overflow:hidden;vertical-align:top}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.04em}
 .split .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .split.in .w>span{transform:none}
 
 /* hero */
 #hero{min-height:calc(100vh - 55px);display:grid;grid-template-columns:1fr 1.25fr;gap:4vw;align-items:center;padding-top:8vh}
-#hero h1{font-family:var(--disp);font-size:clamp(64px,10.5vw,170px);line-height:.88;color:var(--y);text-transform:uppercase}
+#hero h1{font-family:var(--disp);font-size:clamp(64px,10.5vw,170px);line-height:1.04;color:var(--y);text-transform:uppercase}
 #hero .sub{display:flex;gap:10px;margin:28px 0 34px;font-size:13px;letter-spacing:.14em;color:var(--y)}
 #hero .sub::before{content:"";flex:0 0 12px;height:12px;background:var(--y);margin-top:3px}
 .btn{display:inline-flex;align-items:center;gap:22px;border:1px solid var(--y);padding:14px 20px;font-size:12px;letter-spacing:.16em;color:var(--y);position:relative;overflow:hidden;z-index:0;transition:color .35s}
@@ -211,7 +211,7 @@ section{padding:12vh 5vw;position:relative;border-bottom:1px solid var(--line)}
 
 /* outro */
 #outro{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:4vw;min-height:90vh;border-bottom:0}
-#outro h2{font-family:var(--disp);font-size:clamp(70px,11vw,180px);line-height:.88;color:var(--y);position:relative}
+#outro h2{font-family:var(--disp);font-size:clamp(70px,11vw,180px);line-height:1.02;color:var(--y);position:relative}
 #outro h2 svg{position:absolute;left:-4%;top:44%;width:108%;pointer-events:none}
 #outro h2 svg path{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.2s ease .4s}
 #outro.in h2 svg path{stroke-dashoffset:0}
@@ -373,8 +373,8 @@ footer{padding:26px 5vw;display:flex;justify-content:space-between;flex-wrap:wra
 <section id="tree">
   <span class="idx">07</span>
   <div class="sec-head"><h2 class="split">The Living Christmas Tree.</h2><div class="kick rv">A statement installation that brings the Christmas spirit to life.</div></div>
-  <div data-space="tin-tree"></div>
-  <div data-space="tree-interior" data-rev></div>
+  <div data-space="tree-interior"></div>
+  <div data-space="tin-tree" data-rev></div>
 </section>
 
 <!-- 08 OUTDOOR -->
@@ -430,8 +430,7 @@ const SPACES={
   [35,31,"Baubles & Cup Ornaments","Silver and red baubles mixed with metallic coffee-cup ornaments — a nod to the roastery."],
   [24,49,"Awning Light Canopy","Warm-white fairy lights strung along the awning edges for an all-round glow."],
   [74,62,"Lit Fascia Garland","Evergreen garland and fairy lights wrap the 729 GRAMS COFFEE ROASTERS fascia."],
-  [22,74,"Planter Christmas Trees","Brand-yellow planters dressed with lit evergreen trees, baubles and poinsettia."],
-  [66,82,"Welcome A-Frame","The bright yellow OPEN NOW board keeps the brand colour leading at street level."]]},
+  [22,74,"Planter Christmas Trees","Brand-yellow planters dressed with lit evergreen trees and baubles."]]},
  "facade-sign":{title:"The Logo Wall",zone:"Exterior · Upper Facade",desc:"A close look at the upper facade — the mesh wall becomes a festive ornament board around the logo.",pts:[
   [45,44,"Logo Wreath","A full evergreen wreath with fairy lights frames the 7za9 logo box."],
   [66,52,"Ornament Tree","A floating tree built from garland tiers and hanging gift boxes."],
@@ -441,10 +440,9 @@ const SPACES={
   [84,52,"Snowflakes & Baubles","White snowflake motifs, red and silver baubles scattered across the mesh."]]},
  "facade-planters":{title:"The Planter Line",zone:"Exterior · Seating Edge",desc:"The planter boundary turns into a lit evergreen hedge that wraps the outdoor seating.",pts:[
   [55,27,"Garland-Wrapped Fascia","Lit garland outlines the 729 GRAMS COFFEE ROASTERS fascia."],
-  [47,42,"Hanging Snowflakes","Snowflakes and silver baubles drop from the fascia on varying lengths."],
+  [47,42,"Hanging Snowflakes","White snowflakes drop from the fascia on varying lengths."],
   [33,55,"Lit Evergreen Trees","Cone-shaped evergreens wrapped in warm fairy lights, planted in a row."],
-  [44,66,"Poinsettia Shrubs","Red-leaf foliage adds the Christmas red between the greens."],
-  [62,82,"Brand-Yellow Planters","The 729 yellow planters stay bold — the base of the whole look."]]},
+  [63,46,"Ornament Balls","Gold and silver baubles hung from the fascia and tucked into the trees."]]},
  "shelves":{title:"Shop Coffee Shelves",zone:"Interior · Retail Wall",desc:"The perforated steel retail wall gets a playful, gifted styling without hiding the product.",pts:[
   [56,21,"Gift-Box Topper","A wrapped silver gift with red ribbon crowns the top shelf."],
   [34,45,"Lit Tabletop Tree","A tiered tree with a star topper, red baubles and fairy lights."],
@@ -464,7 +462,6 @@ const SPACES={
   [76,19,"Starburst Snowflakes","Lit starburst snowflakes catch the eye across the room."],
   [41,15,"Mirror Baubles","Mirrored baubles reflect the fairy lights — the disco texture from the moodboard."],
   [32,44,"Fairy-Light Swags","Warm-white light swags criss-cross the ceiling."],
-  [45,53,"Brewshop Sign","The BREWSHOP sign sits right inside the light canopy."],
   [58,86,"Frosted Centrepieces","Snowy branch centrepieces with tealights on each table."],
   [6,82,"Window Trees","Lit Christmas trees line the glass frontage."]]},
  "wall-tree":{title:"Floating Wall Tree",zone:"Interior · Seating Corner",desc:"A minimal, space-saving tree on the wall keeps the corner festive without losing seats.",pts:[
@@ -482,8 +479,7 @@ const SPACES={
   [36,55,"Spiral Light Tree","A spiral wire tree with black and silver baubles and warm lights."],
   [38,77,"Gift Stack","Silver-wrapped gifts with red bows at the tree's base."],
   [12,50,"Velvet Backdrop","Deep red velvet curtain behind the seating."],
-  [67,68,"Bauble Niches","Ornaments and tealights placed inside the counter's breeze-block openings."],
-  [17,79,"Candlelit Tables","Tealights on each table for a warm, low glow."]]},
+  [67,68,"Bauble Niches","Ornaments and tealights placed inside the counter's breeze-block openings."]]},
  "entrance-cascade":{title:"The Gift Cascade",zone:"Outdoor · Entrance",desc:"The entrance pillar becomes a light-wrapped cascade of gifts, ending in a cup tree and a candy cane.",pts:[
   [78,15,"Gift-Loaded Beam","A lit beam carrying gift boxes and red baubles rising over the entrance."],
   [55,42,"Light-Wrapped Pillar","The pillar is wrapped in fairy lights with gifts hanging along it."],
@@ -499,10 +495,9 @@ const SPACES={
  "counter":{title:"Outdoor Counter",zone:"Outdoor · Coffee Bar",desc:"The concrete breeze-block counter becomes an advent-style display of baubles and candles.",pts:[
   [57,59,"Bauble Niches","Red, silver and gold baubles set into the breeze-block openings."],
   [15,62,"Tealight Blocks","Candles glow inside the blocks for evening warmth."],
-  [57,83,"Pine Cones","Natural pine cones mixed in for texture."],
   [30,37,"Red Florals","Red berry branches on the counter top."]]}
 };
-const ORDER=["facade","facade-sign","facade-planters","shelves","roast-board","ceiling","wall-tree","tin-tree","tree-interior","entrance-cascade","door-wreaths","counter"];
+const ORDER=["facade","facade-sign","facade-planters","shelves","roast-board","ceiling","wall-tree","tree-interior","tin-tree","entrance-cascade","door-wreaths","counter"];
 const MOOD=[["ceiling","WARM"],["facade-sign","FESTIVE"],["entrance-cascade","NOSTALGIC"],["facade","LUXURIOUS"],["shelves","PLAYFUL"],["tree-interior","BRUTALIST"],["facade-planters","INVITING"],["door-wreaths","DETAILED"]];
 const RUN=[["facade","The Facade","STOP 01"],["ceiling","The Ceiling","STOP 02"],["shelves","Shop Shelves","STOP 03"],["entrance-cascade","Gift Cascade","STOP 04"],["tin-tree","Living Tree","STOP 05"],["tree-interior","Bar Corner","STOP 06"],["counter","Outdoor Counter","STOP 07"],["door-wreaths","Wreath Door","STOP 08"]];
 const BOARD=[["mood-velvet","VELVET & SILVER"],["mood-concrete","URBAN CONCRETE"],["mood-wintergreen","WINTER GREEN"],["mood-snow","SNOW & SPRUCE"]];
