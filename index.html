@@ -7,7 +7,7 @@
 <meta name="description" content="Christmas — the 729's way. A festive décor concept for 729 Grams Coffee Roasters by Krass Events & Co.">
 <meta property="og:title" content="729 Grams — Christmas Décor Concept">
 <meta property="og:description" content="A festive décor concept by Krass Events & Co.">
-<meta property="og:image" content="assets/facade.jpg?v=1212">
+<meta property="og:image" content="assets/facade.jpg?v=1212b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -325,7 +325,7 @@ footer{padding:26px 5vw;display:flex;justify-content:space-between;flex-wrap:wra
   </div>
   <div class="hero-img rv d1">
     <div class="star"><svg width="40" height="40" viewBox="0 0 40 40"><g stroke="#000" stroke-width="5" stroke-linecap="square"><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32"/></g></svg></div>
-    <div class="frame" data-open="facade"><img src="assets/facade.jpg?v=1212" alt="729 Grams facade dressed for Christmas" id="heroImg" data-par="0.12"></div>
+    <div class="frame" data-open="facade"><img src="assets/facade.jpg?v=1212b" alt="729 Grams facade dressed for Christmas" id="heroImg" data-par="0.12"></div>
   </div>
   <div class="hero-scroll"><i></i>SCROLL TO EXPLORE</div>
 </section>
@@ -476,15 +476,11 @@ const SPACES={
   [54,56,"Lit Evergreen Trees","Cone-shaped evergreens wrapped in warm fairy lights, planted in a row."],
   [88,15,"Bauble Lamp Post","Red and silver baubles hang from the lamp post's halo."],
   [28,71,"Tealight Glow","Small warm lights glow along the planter edge."]]},
- "shelves":{title:"Shop Coffee Shelves",zone:"Interior · Retail Wall",desc:"The perforated steel retail wall gets a playful, gifted styling without hiding the product.",pts:[
-  [56,21,"Gift-Box Topper","A wrapped silver gift with red ribbon crowns the top shelf."],
-  [34,45,"Lit Tabletop Tree","A tiered tree with a star topper, red baubles and fairy lights."],
-  [41,72,"Disco-Ball Snowman","A mirrored disco-ball snowman in a Santa hat — brutalist-meets-disco in one piece."],
-  [82,52,"Santa Plush","A Santa figure perched on the shelf edge for a playful touch."],
-  [26,54,"Tealight Glow","Warm candles tucked between product to light the shelves."],
-  [61,93,"Reindeer Figurines","Little reindeer styled along the base shelf."],
-  [75,90,"Paper Ornament Tree","A cone tree of white paper ornaments with red ribbon."],
-  [19,90,"Wrapped Gifts","White gift boxes with ribbon add volume at the base."]]},
+ "shelves":{title:"Shop Coffee Shelves",zone:"Interior · Retail Wall",desc:"The perforated steel retail wall gets a light festive crown without hiding the product.",pts:[
+  [50,25,"Lit Garland Crown","An evergreen garland with warm fairy lights runs across the top of the shelf wall."],
+  [29,33,"Red & Silver Baubles","Red and mirrored baubles hang on ribbons from the garland."],
+  [38,36,"Snowflake Ornament","A small silver snowflake hangs among the baubles."],
+  [75,47,"Under-Shelf Fairy Lights","Fairy lights tucked under every shelf make the steel wall glow."]]},
  "roast-board":{title:"Choose Your Roast",zone:"Interior · Menu Board",desc:"Even the roast board gets dressed — light-touch décor that keeps it readable.",pts:[
   [52,19,"Garland Crown","A lit evergreen garland sits across the top of the menu board."],
   [22,21,"Red Bauble Ends","Red baubles finish both ends of the garland."],
@@ -544,10 +540,10 @@ const TOUCH=matchMedia("(hover:none)").matches;if(TOUCH)document.documentElement
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const arrow='<svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 12 12 2M4 2h8v8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
 ["tocMain","tocMenu"].forEach(id=>{$("#"+id).innerHTML=SECTIONS.map((s,i)=>`<a href="#${s[0]}" data-sec="${s[0]}"><span class="n">0${i+1}</span><span class="t">${s[1].toUpperCase()}</span><span class="ar">${arrow}</span></a>`).join("")});
-$("#board").innerHTML=BOARD.map(b=>`<figure class="tile" data-open-src="assets/${b[0]}.jpg?v=1212" data-cap="${b[1]}"><img src="assets/${b[0]}.jpg?v=1212" alt="${b[1]}" loading="lazy"><figcaption>${b[1]}</figcaption></figure>`).join("");
+$("#board").innerHTML=BOARD.map(b=>`<figure class="tile" data-open-src="assets/${b[0]}.jpg?v=1212b" data-cap="${b[1]}"><img src="assets/${b[0]}.jpg?v=1212b" alt="${b[1]}" loading="lazy"><figcaption>${b[1]}</figcaption></figure>`).join("");
 $("#swatches").innerHTML=SW.map(s=>`<div class="sw ${s[2]||''}" style="${s[2]?'':'background:'+s[1]}" data-hex="${s[1]}"><span>${s[0]}<br>${s[1]}</span></div>`).join("");
 (function(){const col=$("#collage");
-  col.insertAdjacentHTML("beforeend",MOOD.map((m,i)=>`<figure class="mc" data-open="${m[0]}" data-word="${m[1]}" data-depth="${m[6]}" style="left:${m[2]}%;top:${m[3]}%;width:${m[4]}%;--r:${m[5]}deg;--d:${(i*0.09).toFixed(2)}s;z-index:${i+1}"><img src="assets/${m[0]}.jpg?v=1212" alt="${SPACES[m[0]].title} — ${m[1].toLowerCase()} mood" loading="lazy" draggable="false"><figcaption>${m[1]}<small>0${i+1}</small></figcaption></figure>`).join(""));
+  col.insertAdjacentHTML("beforeend",MOOD.map((m,i)=>`<figure class="mc" data-open="${m[0]}" data-word="${m[1]}" data-depth="${m[6]}" style="left:${m[2]}%;top:${m[3]}%;width:${m[4]}%;--r:${m[5]}deg;--d:${(i*0.09).toFixed(2)}s;z-index:${i+1}"><img src="assets/${m[0]}.jpg?v=1212b" alt="${SPACES[m[0]].title} — ${m[1].toLowerCase()} mood" loading="lazy" draggable="false"><figcaption>${m[1]}<small>0${i+1}</small></figcaption></figure>`).join(""));
   const cards=$$(".mc",col),word=$("#moodWord");
   const scatter=()=>cards.forEach(c=>{const l=parseFloat(c.style.left),t=parseFloat(c.style.top),w=parseFloat(c.style.width);
     c.style.setProperty("--fx",((50-l-w/2)*0.8)+"vw");c.style.setProperty("--fy",((40-t)*0.7+ (Math.random()*30-15))+"vh");c.style.setProperty("--fr",(Math.random()*60-30)+"deg")});
@@ -563,13 +559,13 @@ $("#swatches").innerHTML=SW.map(s=>`<div class="sw ${s[2]||''}" style="${s[2]?''
   cards.forEach(c=>{c.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;cards.forEach(x=>x.classList.toggle("on",x===c));col.classList.add("hov");word.textContent=c.dataset.word});
     c.addEventListener("pointerleave",e=>{if(e.pointerType!=="mouse")return;c.classList.remove("on");col.classList.remove("hov")})});
 })();
-$("#run-track").innerHTML=RUN.map(r=>`<div class="pol" data-open="${r[0]}"><div class="ph"><img src="assets/${r[0]}.jpg?v=1212" alt="${r[1]}" loading="lazy" draggable="false"></div><p><small>${r[2]}</small>${r[1]}</p></div>`).join("");
+$("#run-track").innerHTML=RUN.map(r=>`<div class="pol" data-open="${r[0]}"><div class="ph"><img src="assets/${r[0]}.jpg?v=1212b" alt="${r[1]}" loading="lazy" draggable="false"></div><p><small>${r[2]}</small>${r[1]}</p></div>`).join("");
 
 function dotsHTML(pts){return pts.map((p,i)=>`<button class="dot" style="left:${p[0]}%;top:${p[1]}%" data-i="${i}" aria-label="${p[2]}"><b>${i+1}</b></button>`).join("")}
 $$("[data-space]").forEach(el=>{
   const k=el.dataset.space,S=SPACES[k];
   el.className="space"+(el.hasAttribute("data-rev")?" rev":"");
-  el.innerHTML=`<div class="hs rv" data-open="${k}"><span class="tag"><i></i><em style="font-style:normal">${TOUCH?"TAP PHOTO TO SEE "+S.pts.length+" DÉCOR POINTS":"HOVER TO REVEAL "+S.pts.length+" DÉCOR POINTS"}</em></span><img src="assets/${k}.jpg?v=1212" alt="${S.title}" loading="lazy">${dotsHTML(S.pts)}<div class="tip"></div></div>
+  el.innerHTML=`<div class="hs rv" data-open="${k}"><span class="tag"><i></i><em style="font-style:normal">${TOUCH?"TAP PHOTO TO SEE "+S.pts.length+" DÉCOR POINTS":"HOVER TO REVEAL "+S.pts.length+" DÉCOR POINTS"}</em></span><img src="assets/${k}.jpg?v=1212b" alt="${S.title}" loading="lazy">${dotsHTML(S.pts)}<div class="tip"></div></div>
   <div class="pts rv d1"><div class="ph"><span>${S.zone.toUpperCase()}</span><span>${String(S.pts.length).padStart(2,"0")} POINTS</span></div><h3>${S.title}</h3><p class="desc">${S.desc}</p><ol>${S.pts.map((p,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><div><strong>${p[2]}</strong><span>${p[3]}</span></div></li>`).join("")}</ol></div>`;
   const hs=$(".hs",el),tip=$(".tip",hs),dots=$$(".dot",hs),lis=$$("li",el);
   const show=i=>{
@@ -623,7 +619,7 @@ function dragScroll(el){let down=false,sx=0,sl=0,moved=0;
 dragScroll($("#run-track"));
 
 /* ---------------- LIGHTBOX ---------------- */
-const lb=$("#lb"),wrap=$("#lbWrap"),lbImg=$("#lbImg"),lbTip=$("#lbTip");let cur=0,list=ORDER.map(k=>({src:`assets/${k}.jpg?v=1212`,key:k,title:SPACES[k].title})),zoom=1,tx=0,ty=0,pins=!TOUCH;
+const lb=$("#lb"),wrap=$("#lbWrap"),lbImg=$("#lbImg"),lbTip=$("#lbTip");let cur=0,list=ORDER.map(k=>({src:`assets/${k}.jpg?v=1212b`,key:k,title:SPACES[k].title})),zoom=1,tx=0,ty=0,pins=!TOUCH;
 $("#lbThumbs").innerHTML=list.map((l,i)=>`<img src="${l.src}" data-i="${i}" alt="">`).join("");
 function applyT(){wrap.style.transform=`translate(${tx}px,${ty}px) scale(${zoom})`}
 function openLB(i){cur=(i+list.length)%list.length;const L=list[cur];zoom=1;tx=ty=0;applyT();
