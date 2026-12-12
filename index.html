@@ -7,7 +7,7 @@
 <meta name="description" content="Christmas — the 729's way. A festive décor concept for 729 Grams Coffee Roasters by Krass Events & Co.">
 <meta property="og:title" content="729 Grams — Christmas Décor Concept">
 <meta property="og:description" content="A festive décor concept by Krass Events & Co.">
-<meta property="og:image" content="assets/facade.jpg">
+<meta property="og:image" content="assets/facade.jpg?v=1212">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -325,7 +325,7 @@ footer{padding:26px 5vw;display:flex;justify-content:space-between;flex-wrap:wra
   </div>
   <div class="hero-img rv d1">
     <div class="star"><svg width="40" height="40" viewBox="0 0 40 40"><g stroke="#000" stroke-width="5" stroke-linecap="square"><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32"/></g></svg></div>
-    <div class="frame" data-open="facade"><img src="assets/facade.jpg" alt="729 Grams facade dressed for Christmas" id="heroImg" data-par="0.12"></div>
+    <div class="frame" data-open="facade"><img src="assets/facade.jpg?v=1212" alt="729 Grams facade dressed for Christmas" id="heroImg" data-par="0.12"></div>
   </div>
   <div class="hero-scroll"><i></i>SCROLL TO EXPLORE</div>
 </section>
@@ -453,26 +453,29 @@ footer{padding:26px 5vw;display:flex;justify-content:space-between;flex-wrap:wra
 const SECTIONS=[["identity","Visual Identity"],["mood","The Mood"],["facade","The Facade"],["outers","Facade Outers"],["counter","Interior Counter & Shelves"],["touchpoints","Interior Touchpoints"],["tree","The Living Christmas Tree"],["outdoor","Outdoor Seating Décor"],["run","729's Christmas Run"]];
 
 const SPACES={
- "facade":{title:"The Corner Facade",zone:"Exterior · Street Corner",desc:"The facade is the first hello — a warm, glowing corner that reads as Christmas from across the street.",pts:[
-  [48,44,"Giant Velvet Bow","An oversized champagne-velvet bow anchors the corner — the hero statement piece of the whole facade."],
-  [48,26,"Garland-Framed Logo","The 729 GRAMS sign is framed in lit evergreen garland, turning the brand mark into a wreath."],
-  [60,33,"Mesh-Mounted Tree","A lit mini Christmas tree mounted directly onto the mesh facade, dressed with tiny gift boxes."],
-  [35,31,"Baubles & Cup Ornaments","Silver and red baubles mixed with metallic coffee-cup ornaments — a nod to the roastery."],
-  [24,49,"Awning Light Canopy","Warm-white fairy lights strung along the awning edges for an all-round glow."],
-  [74,62,"Lit Fascia Garland","Evergreen garland and fairy lights wrap the 729 GRAMS COFFEE ROASTERS fascia."],
-  [22,74,"Planter Christmas Trees","Brand-yellow planters dressed with lit evergreen trees and baubles."]]},
+ "facade":{title:"The Corner Facade",zone:"Exterior · Street Corner",desc:"The facade is the first hello — a warm, glowing planter line that reads as Christmas from across the street.",pts:[
+  [20,20,"Bauble Lamp Post","The lamp post is wrapped in fairy lights, with red and gold baubles hanging from its halo."],
+  [9,23,"Lit Menu Sign","The menu board is outlined in warm fairy lights."],
+  [27,50,"Planter Christmas Trees","Cone-shaped evergreens in the brand-yellow planters, wrapped in fairy lights."],
+  [41,58,"Red & Gold Baubles","Red and champagne-gold baubles tucked into every planter tree."],
+  [52,72,"Festive Foliage","Red-tipped foliage spills over the planters for a red-and-green Christmas edge."],
+  [73,61,"Lit Evergreen Hedge","The whole planter line glows as one lit evergreen hedge around the seating."]]},
  "facade-sign":{title:"The Logo Wall",zone:"Exterior · Upper Facade",desc:"A close look at the upper facade — the mesh wall becomes a festive ornament board around the logo.",pts:[
-  [45,44,"Logo Wreath","A full evergreen wreath with fairy lights frames the 7za9 logo box."],
-  [66,52,"Ornament Tree","A floating tree built from garland tiers and hanging gift boxes."],
-  [66,36,"Star Topper","A glowing outline star crowns the mesh tree."],
-  [73,40,"Metallic Cup Ornaments","Silver coffee cups hung like baubles across the mesh — the 729 signature."],
-  [30,66,"Mini Wreath","A small lit wreath balances the left side of the logo."],
-  [84,52,"Snowflakes & Baubles","White snowflake motifs, red and silver baubles scattered across the mesh."]]},
+  [66,50,"Garland Tree","A lit garland tree hung with tiny gift boxes, mounted right on the mesh."],
+  [66,37,"Star Topper","A glowing outline star crowns the mesh tree."],
+  [74,40,"Metallic Cup Ornaments","Silver coffee cups hung like baubles across the mesh — the 729 signature."],
+  [30,64,"Lit Wreath","A lit evergreen wreath balances the left side of the logo."],
+  [85,53,"Snowflakes","White snowflake motifs scattered across the mesh."],
+  [55,43,"Silver & Red Baubles","Silver and red baubles hung at different lengths around the logo."],
+  [50,28,"Fairy-Light Edge","Warm fairy lights trace the top edge of the mesh wall."]]},
  "facade-planters":{title:"The Planter Line",zone:"Exterior · Seating Edge",desc:"The planter boundary turns into a lit evergreen hedge that wraps the outdoor seating.",pts:[
-  [55,27,"Garland-Wrapped Fascia","Lit garland outlines the 729 GRAMS COFFEE ROASTERS fascia."],
-  [47,42,"Hanging Snowflakes","White snowflakes drop from the fascia on varying lengths."],
-  [33,55,"Lit Evergreen Trees","Cone-shaped evergreens wrapped in warm fairy lights, planted in a row."],
-  [63,46,"Ornament Balls","Gold and silver baubles hung from the fascia and tucked into the trees."]]},
+  [55,23,"Garland-Wrapped Fascia","Fairy lights outline the 729 GRAMS COFFEE ROASTERS fascia."],
+  [20,23,"Velvet Bow & Pine","A red velvet bow with a pine spray on the corner of the fascia."],
+  [47,40,"Hanging Snowflakes","White snowflakes drop from the fascia on varying lengths."],
+  [62,46,"Ornament Balls","Silver baubles hung from the fascia on fine strings."],
+  [54,56,"Lit Evergreen Trees","Cone-shaped evergreens wrapped in warm fairy lights, planted in a row."],
+  [88,15,"Bauble Lamp Post","Red and silver baubles hang from the lamp post's halo."],
+  [28,71,"Tealight Glow","Small warm lights glow along the planter edge."]]},
  "shelves":{title:"Shop Coffee Shelves",zone:"Interior · Retail Wall",desc:"The perforated steel retail wall gets a playful, gifted styling without hiding the product.",pts:[
   [56,21,"Gift-Box Topper","A wrapped silver gift with red ribbon crowns the top shelf."],
   [34,45,"Lit Tabletop Tree","A tiered tree with a star topper, red baubles and fairy lights."],
@@ -487,11 +490,11 @@ const SPACES={
   [22,21,"Red Bauble Ends","Red baubles finish both ends of the garland."],
   [34,88,"Climbing Santa","A small Santa hangs off the board corner — a wink for guests."]]},
  "ceiling":{title:"The Christmas Ceiling",zone:"Interior · Main Floor",desc:"The ceiling is the interior showstopper — the whole room sits under a canopy of gifts, light and velvet.",pts:[
-  [26,30,"Red Velvet Drapes","Deep red velvet swagged across the ceiling grid for warmth and luxury."],
+  [27,28,"Red Velvet Drapes","Deep red velvet swagged across the ceiling grid for warmth and luxury."],
   [61,26,"Floating Gift Boxes","Clear and silver gift boxes with white bows suspended at staggered heights."],
   [76,19,"Starburst Snowflakes","Lit starburst snowflakes catch the eye across the room."],
-  [41,15,"Mirror Baubles","Mirrored baubles reflect the fairy lights — the disco texture from the moodboard."],
-  [32,44,"Fairy-Light Swags","Warm-white light swags criss-cross the ceiling."],
+  [41,10,"Mirror Baubles","Mirrored baubles reflect the fairy lights — the disco texture from the moodboard."],
+  [30,42,"Fairy-Light Swags","Warm-white light swags criss-cross the ceiling."],
   [58,86,"Frosted Centrepieces","Snowy branch centrepieces with tealights on each table."],
   [6,82,"Window Trees","Lit Christmas trees line the glass frontage."]]},
  "wall-tree":{title:"Floating Wall Tree",zone:"Interior · Seating Corner",desc:"A minimal, space-saving tree on the wall keeps the corner festive without losing seats.",pts:[
@@ -541,10 +544,10 @@ const TOUCH=matchMedia("(hover:none)").matches;if(TOUCH)document.documentElement
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const arrow='<svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 12 12 2M4 2h8v8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>';
 ["tocMain","tocMenu"].forEach(id=>{$("#"+id).innerHTML=SECTIONS.map((s,i)=>`<a href="#${s[0]}" data-sec="${s[0]}"><span class="n">0${i+1}</span><span class="t">${s[1].toUpperCase()}</span><span class="ar">${arrow}</span></a>`).join("")});
-$("#board").innerHTML=BOARD.map(b=>`<figure class="tile" data-open-src="assets/${b[0]}.jpg" data-cap="${b[1]}"><img src="assets/${b[0]}.jpg" alt="${b[1]}" loading="lazy"><figcaption>${b[1]}</figcaption></figure>`).join("");
+$("#board").innerHTML=BOARD.map(b=>`<figure class="tile" data-open-src="assets/${b[0]}.jpg?v=1212" data-cap="${b[1]}"><img src="assets/${b[0]}.jpg?v=1212" alt="${b[1]}" loading="lazy"><figcaption>${b[1]}</figcaption></figure>`).join("");
 $("#swatches").innerHTML=SW.map(s=>`<div class="sw ${s[2]||''}" style="${s[2]?'':'background:'+s[1]}" data-hex="${s[1]}"><span>${s[0]}<br>${s[1]}</span></div>`).join("");
 (function(){const col=$("#collage");
-  col.insertAdjacentHTML("beforeend",MOOD.map((m,i)=>`<figure class="mc" data-open="${m[0]}" data-word="${m[1]}" data-depth="${m[6]}" style="left:${m[2]}%;top:${m[3]}%;width:${m[4]}%;--r:${m[5]}deg;--d:${(i*0.09).toFixed(2)}s;z-index:${i+1}"><img src="assets/${m[0]}.jpg" alt="${SPACES[m[0]].title} — ${m[1].toLowerCase()} mood" loading="lazy" draggable="false"><figcaption>${m[1]}<small>0${i+1}</small></figcaption></figure>`).join(""));
+  col.insertAdjacentHTML("beforeend",MOOD.map((m,i)=>`<figure class="mc" data-open="${m[0]}" data-word="${m[1]}" data-depth="${m[6]}" style="left:${m[2]}%;top:${m[3]}%;width:${m[4]}%;--r:${m[5]}deg;--d:${(i*0.09).toFixed(2)}s;z-index:${i+1}"><img src="assets/${m[0]}.jpg?v=1212" alt="${SPACES[m[0]].title} — ${m[1].toLowerCase()} mood" loading="lazy" draggable="false"><figcaption>${m[1]}<small>0${i+1}</small></figcaption></figure>`).join(""));
   const cards=$$(".mc",col),word=$("#moodWord");
   const scatter=()=>cards.forEach(c=>{const l=parseFloat(c.style.left),t=parseFloat(c.style.top),w=parseFloat(c.style.width);
     c.style.setProperty("--fx",((50-l-w/2)*0.8)+"vw");c.style.setProperty("--fy",((40-t)*0.7+ (Math.random()*30-15))+"vh");c.style.setProperty("--fr",(Math.random()*60-30)+"deg")});
@@ -560,13 +563,13 @@ $("#swatches").innerHTML=SW.map(s=>`<div class="sw ${s[2]||''}" style="${s[2]?''
   cards.forEach(c=>{c.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;cards.forEach(x=>x.classList.toggle("on",x===c));col.classList.add("hov");word.textContent=c.dataset.word});
     c.addEventListener("pointerleave",e=>{if(e.pointerType!=="mouse")return;c.classList.remove("on");col.classList.remove("hov")})});
 })();
-$("#run-track").innerHTML=RUN.map(r=>`<div class="pol" data-open="${r[0]}"><div class="ph"><img src="assets/${r[0]}.jpg" alt="${r[1]}" loading="lazy" draggable="false"></div><p><small>${r[2]}</small>${r[1]}</p></div>`).join("");
+$("#run-track").innerHTML=RUN.map(r=>`<div class="pol" data-open="${r[0]}"><div class="ph"><img src="assets/${r[0]}.jpg?v=1212" alt="${r[1]}" loading="lazy" draggable="false"></div><p><small>${r[2]}</small>${r[1]}</p></div>`).join("");
 
 function dotsHTML(pts){return pts.map((p,i)=>`<button class="dot" style="left:${p[0]}%;top:${p[1]}%" data-i="${i}" aria-label="${p[2]}"><b>${i+1}</b></button>`).join("")}
 $$("[data-space]").forEach(el=>{
   const k=el.dataset.space,S=SPACES[k];
   el.className="space"+(el.hasAttribute("data-rev")?" rev":"");
-  el.innerHTML=`<div class="hs rv" data-open="${k}"><span class="tag"><i></i><em style="font-style:normal">${TOUCH?"TAP PHOTO TO SEE "+S.pts.length+" DÉCOR POINTS":"HOVER TO REVEAL "+S.pts.length+" DÉCOR POINTS"}</em></span><img src="assets/${k}.jpg" alt="${S.title}" loading="lazy">${dotsHTML(S.pts)}<div class="tip"></div></div>
+  el.innerHTML=`<div class="hs rv" data-open="${k}"><span class="tag"><i></i><em style="font-style:normal">${TOUCH?"TAP PHOTO TO SEE "+S.pts.length+" DÉCOR POINTS":"HOVER TO REVEAL "+S.pts.length+" DÉCOR POINTS"}</em></span><img src="assets/${k}.jpg?v=1212" alt="${S.title}" loading="lazy">${dotsHTML(S.pts)}<div class="tip"></div></div>
   <div class="pts rv d1"><div class="ph"><span>${S.zone.toUpperCase()}</span><span>${String(S.pts.length).padStart(2,"0")} POINTS</span></div><h3>${S.title}</h3><p class="desc">${S.desc}</p><ol>${S.pts.map((p,i)=>`<li data-i="${i}"><span class="n">${i+1}</span><div><strong>${p[2]}</strong><span>${p[3]}</span></div></li>`).join("")}</ol></div>`;
   const hs=$(".hs",el),tip=$(".tip",hs),dots=$$(".dot",hs),lis=$$("li",el);
   const show=i=>{
@@ -620,7 +623,7 @@ function dragScroll(el){let down=false,sx=0,sl=0,moved=0;
 dragScroll($("#run-track"));
 
 /* ---------------- LIGHTBOX ---------------- */
-const lb=$("#lb"),wrap=$("#lbWrap"),lbImg=$("#lbImg"),lbTip=$("#lbTip");let cur=0,list=ORDER.map(k=>({src:`assets/${k}.jpg`,key:k,title:SPACES[k].title})),zoom=1,tx=0,ty=0,pins=!TOUCH;
+const lb=$("#lb"),wrap=$("#lbWrap"),lbImg=$("#lbImg"),lbTip=$("#lbTip");let cur=0,list=ORDER.map(k=>({src:`assets/${k}.jpg?v=1212`,key:k,title:SPACES[k].title})),zoom=1,tx=0,ty=0,pins=!TOUCH;
 $("#lbThumbs").innerHTML=list.map((l,i)=>`<img src="${l.src}" data-i="${i}" alt="">`).join("");
 function applyT(){wrap.style.transform=`translate(${tx}px,${ty}px) scale(${zoom})`}
 function openLB(i){cur=(i+list.length)%list.length;const L=list[cur];zoom=1;tx=ty=0;applyT();
